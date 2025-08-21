@@ -1,46 +1,51 @@
 # Base de Conhecimento
-livros = [
-    {"Título": "Livro A", "Gênero": "Ficção Científica", "Faixa Etária": "Jovem"},
-    {"Título": "Livro B", "Gênero": "Ficção Científica", "Faixa Etária": "Adulto"},
-    # Adicione mais livros conforme necessário
+armas = [
+    {"Nome": "Militech M-10AF Lexington", "Tipo": "Pistola", "Alcance": "Curto", "Tecnologia": "Convencional"},
+    {"Nome": "Arasaka HJSH-18 Masamune", "Tipo": "Rifle de Assalto", "Alcance": "Médio", "Tecnologia": "Convencional"},
+    {"Nome": "Kang Tao G-58 Dian", "Tipo": "SMG", "Alcance": "Curto", "Tecnologia": "Smart"},
+    {"Nome": "Tsunami Nekomata", "Tipo": "Rifle de Precisão", "Alcance": "Longo", "Tecnologia": "Tech"},
+    {"Nome": "Katanas da Arasaka", "Tipo": "Corpo a Corpo", "Alcance": "Curto", "Tecnologia": "Lâmina"},
 ]
 
 # Regras de Recomendação
 regras = [
-    {"Condição": {"Gênero": "Ficção Científica", "Faixa Etária": "Jovem"}, "Recomendação": ["Livro A"]},
-    {"Condição": {"Gênero": "Ficção Científica", "Faixa Etária": "Adulto"}, "Recomendação": ["Livro B"]},
-    # Adicione mais regras conforme necessário
+    {"Condição": {"Tipo": "Pistola", "Alcance": "Curto"}, "Recomendação": ["Militech M-10AF Lexington"]},
+    {"Condição": {"Tipo": "Rifle de Assalto", "Alcance": "Médio"}, "Recomendação": ["Arasaka HJSH-18 Masamune"]},
+    {"Condição": {"Tipo": "SMG", "Tecnologia": "Smart"}, "Recomendação": ["Kang Tao G-58 Dian"]},
+    {"Condição": {"Tipo": "Rifle de Precisão", "Tecnologia": "Tech"}, "Recomendação": ["Tsunami Nekomata"]},
+    {"Condição": {"Tipo": "Corpo a Corpo", "Tecnologia": "Lâmina"}, "Recomendação": ["Katanas da Arasaka"]},
 ]
 
-def recomendar_livros(preferencias):
+def recomendar_armas(preferencias):
     recomendacoes = []
     for regra in regras:
         condicao = regra["Condição"]
-        if (preferencias["Gênero"] == condicao["Gênero"] and
-                preferencias["Faixa Etária"] == condicao["Faixa Etária"]):
+        if all(preferencias.get(chave) == valor for chave, valor in condicao.items()):
             recomendacoes.extend(regra["Recomendação"])
     return recomendacoes
 
 def main():
     # Coletar preferências do usuário
-    genero = input("Qual gênero de livro você prefere? ")
-    faixa_etaria = input("Qual é a sua faixa etária? ")
+    tipo = input("Qual tipo de arma você prefere? (Pistola, Rifle de Assalto, SMG, Rifle de Precisão, Corpo a Corpo): ")
+    alcance = input("Qual o alcance desejado? (Curto, Médio, Longo): ")
+    tecnologia = input("Prefere alguma tecnologia? (Convencional, Smart, Tech, Lâmina): ")
 
     preferencias = {
-        "Gênero": genero,
-        "Faixa Etária": faixa_etaria
+        "Tipo": tipo,
+        "Alcance": alcance,
+        "Tecnologia": tecnologia
     }
 
     # Obter recomendações
-    livros_recomendados = recomendar_livros(preferencias)
+    armas_recomendadas = recomendar_armas(preferencias)
 
     # Mostrar recomendações
-    if livros_recomendados:
-        print("Livros Recomendados:")
-        for livro in livros_recomendados:
-            print(f"- {livro}")
+    if armas_recomendadas:
+        print("\nArmas Recomendadas:")
+        for arma in armas_recomendadas:
+            print(f"- {arma}")
     else:
-        print("Nenhuma recomendação disponível para suas preferências.")
+        print("\nNenhuma recomendação disponível para suas preferências.")
 
 if __name__ == "__main__":
     main()
